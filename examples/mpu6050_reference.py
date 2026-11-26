@@ -52,11 +52,11 @@ def build_mpu6050_patch(output_svg: str = "mpu6050_pressure_rect_1to1.svg"):
 
     # 3. Three 0603 capacitors around the chip
     # C_CP (2.2nF): top-right between CPOUT (left) and GND (right)
-    c_cp = board.add_0603(cx=24.40, cy=2.40, net1="CPOUT", net2="GND", orientation="H", prefix="C_CP")
+    c_cp = board.add_0603(cx=24.40, cy=2.40, net1="CPOUT", net2="GND", orientation="H", prefix="C_CP", value="2.2 nF")
     # C_VDD (0.1uF): right side, vertical, between GND (top) and 3V3 (bottom)
-    c_vdd = board.add_0603(cx=24.00, cy=6.80, net1="GND", net2="3V3", orientation="V", prefix="C_VDD")
+    c_vdd = board.add_0603(cx=24.00, cy=6.80, net1="GND", net2="3V3", orientation="V", prefix="C_VDD", value="100 nF")
     # C_REG (0.1uF): bottom below chip between REGOUT (left) and GND (right)
-    c_reg = board.add_0603(cx=21.20, cy=10.60, net1="REGOUT", net2="GND", orientation="H", prefix="C_REG")
+    c_reg = board.add_0603(cx=21.20, cy=10.60, net1="REGOUT", net2="GND", orientation="H", prefix="C_REG", value="100 nF")
 
     # 4. Orthogonal Routing
     W_SIG = 0.20  # 200 um signal trace
@@ -124,6 +124,7 @@ def build_mpu6050_patch(output_svg: str = "mpu6050_pressure_rect_1to1.svg"):
         ],
         min_clearance=0.25,
     )
+    board.export_assembly_preview(os.path.splitext(output_svg)[0] + "_assembly.svg")
     print("DRC PASSED:", report)
 
 

@@ -56,6 +56,12 @@ Derived from a typical `50 um` single-pass probe width at `25 um` stepover (50% 
    - **Corner overlap handling**: If the activation software double-scans overlapping `<rect>` corners and double pressing is undesirable, open in Inkscape, select all (`Ctrl+A`), and run `Path -> Union` (`Ctrl++`) to merge touching rectangles into seamless polygons; otherwise keep corner overlap to reinforce bend-prone joints.
    - **Hatch stepover & direction**: Recommend stepover based on single-pass width (e.g. `50 um` probe -> `25 um` stepover at 50% overlap for ~7 passes across `200 um`) and scan parallel to the long axis of traces rather than oscillating perpendicularly across narrow lines.
 
+## Assembly preview for hand placement
+
+Deliver a net-coloured component-side preview alongside each fabrication SVG. For every capacitor, take the reference and capacitance with units from the design BOM or the selected datasheet circuit. Pass both when placing the footprint, for example `add_0603(..., prefix="C1", value="100 nF")`. Use resistance units for resistors. Show an unresolved value as 待确认 until the design value is known. For other two-pad footprints, call `board.label_part(ref, pad1_center, pad2_center, value, package)` with actual board coordinates.
+
+After DRC passes, call `board.export_assembly_preview("design_assembly.svg")` on the board that holds placement metadata. If fabrication rectangles were merged or tiled into a new board, use the original placement board for this preview. Match each visible reference and value to its pad pair and the BOM. Give the user both files and identify the monochrome SVG as the DB100 input.
+
 ## Gotchas
 
 - **Never output stroked lines**: Stroked paths fail to generate hatch-fill scan areas in pressure-activation software. All conductive elements must be `<rect>` with `fill="#000000" stroke="none"`.

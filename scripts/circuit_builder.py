@@ -28,6 +28,7 @@ class CircuitBoard:
         self.height_mm = float(height_mm)
         self.title = title
         self.rects: List[RectItem] = []
+        self.assembly_parts = []
         self._nc_counter = 0
         self._id_counter = 0
 
@@ -283,6 +284,7 @@ class CircuitBoard:
         pad_size: float = 0.80,
         gap: float = 0.80,
         prefix: str = "C1",
+        value: Optional[str] = None,
     ) -> Dict[str, Tuple[float, float]]:
         """
         Add a 0603 passive footprint (0.80 x 0.80 mm pads, 0.80 mm inner gap).
@@ -295,7 +297,21 @@ class CircuitBoard:
         else:
             p1 = self.add_pad(net1, cx, cy - half_span, pad_size, pad_size, f"{prefix}_1")
             p2 = self.add_pad(net2, cx, cy + half_span, pad_size, pad_size, f"{prefix}_2")
+        self.label_part(prefix, p1, p2, value, "0603")
         return {"p1": p1, "p2": p2}
+
+    def label_part(self, ref, pad1, pad2, value, package):
+        """Register a two-pad part from its actual pad centres for the assembly preview."""
+        center = ((pad1[0] + pad2[0]) / 2, (pad1[1] + pad2[1]) / 2)
+        self.assembly_parts.append((ref, center, value, package))
+
+    def export_assembly_preview(self, filepath):
+        """Render net colours and placement values to a separate assembly SVG."""
+        if __package__:
+            from .assembly_preview import write_preview
+        else:
+            from assembly_preview import write_preview
+        write_preview(self, filepath)
 
     def add_clip_pads(
         self,
