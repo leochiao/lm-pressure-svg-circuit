@@ -1,11 +1,19 @@
 # 液态金属压力激活电路 SVG
 给智能体一份芯片 datasheet，使用 Python 生成毫米单位、1:1 的正交实心矩形电路图。加工软件可对这些区域执行填充扫描。
 
-## 用 DB100 生成压力激活走线
+## 液态金属走线设计
 
-[下载 DB100 T形连笔便携版（Windows x64 ZIP）](https://github.com/leochiao/lm-pressure-svg-circuit/releases/download/db100-tstroke-win64/DB100-T-Stroke-Windows-x64.zip) · [发布说明与 SHA-256 校验值](https://github.com/leochiao/lm-pressure-svg-circuit/releases/tag/db100-tstroke-win64)
+先用技能画出电路的实心区域，再用 DB100 把这些区域填成探头实际要走的扫描路径。
 
-完整解压后，运行 `DB100/DB100.exe`。导入技能生成的 1:1 实心 SVG，按实际探头和扫描步距设置参数，预览并导出激活走线。包内附带 MAX30102 铜层 SVG，可用于试用。
+[下载液态金属走线设计工具（DB100 T形连笔便携版，Windows x64）](https://github.com/leochiao/lm-pressure-svg-circuit/releases/download/db100-tstroke-win64/DB100-T-Stroke-Windows-x64.zip) · [发布说明与 SHA-256 校验值](https://github.com/leochiao/lm-pressure-svg-circuit/releases/tag/db100-tstroke-win64)
+
+### 使用方法
+
+1. **打开软件。** 完整解压下载的 ZIP，进入 `DB100` 文件夹，双击 `DB100.exe`。
+2. **选择电路图。** 点击「打开铜层 SVG…」，选择技能生成的 **1:1 黑色实心加工 SVG**。首次试用可选择包内的 `MAX30102_铜层.svg`。带容值标注的彩色图供贴片时对照。
+3. **设置扫描参数。** 长度单位为 mm。例如，单次实测激活宽度为 50 μm，要在 200 μm 宽的直线内排约 7 道，可将「有效线宽」设为 **0.050**、「扫描线距」设为 **0.025**、「边缘内缩」设为 **0.025**。相邻两道理论重叠 50%，实际道数以预览为准。
+4. **预览走线。** 调整参数后点击「生成预览」，用滚轮放大，核对画布尺寸、细线的扫描道数，以及相邻焊盘之间的空隙。希望探头在同一区域内往复走时，勾选「连续蛇形换行（区内连笔）」。T 形分支需要减少抬针时，可勾选「T形加笔连笔（减少抬针）」，重新预览并检查分支处的复走段。
+5. **导出并试走。** 点击「导出路径 SVG…」，另存为 `电路名_DB100.svg`。把路径文件导入设备控制软件，按毫米核对尺寸后先在小样上试走，测量激活线宽，再确定正式加工参数。
 
 ## 让智能体使用
 将本仓库的网址和以下指令一起发给支持读取仓库、运行 Python 的智能体：
