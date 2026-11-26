@@ -1,6 +1,12 @@
 # 液态金属压力激活电路 SVG
 给智能体一份芯片 datasheet，使用 Python 生成毫米单位、1:1 的正交实心矩形电路图。加工软件可对这些区域执行填充扫描。
 
+## 用 DB100 生成压力激活走线
+
+[下载 DB100 T形连笔便携版（Windows x64 ZIP）](https://github.com/leochiao/lm-pressure-svg-circuit/releases/download/db100-tstroke-win64/DB100-T-Stroke-Windows-x64.zip) · [发布说明与 SHA-256 校验值](https://github.com/leochiao/lm-pressure-svg-circuit/releases/tag/db100-tstroke-win64)
+
+完整解压后，运行 `DB100/DB100.exe`。导入技能生成的 1:1 实心 SVG，按实际探头和扫描步距设置参数，预览并导出激活走线。包内附带 MAX30102 铜层 SVG，可用于试用。
+
 ## 让智能体使用
 将本仓库的网址和以下指令一起发给支持读取仓库、运行 Python 的智能体：
 
